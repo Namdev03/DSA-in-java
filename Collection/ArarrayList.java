@@ -17,5 +17,16 @@ public class ArarrayList {
      l2.add("hffd");
      l1.addAll(l2);
      System.out.println(l1);
+     List<Integer> l3 = new ArrayList<>();
+     l3.add(20);
+     l3.add(30);
+     l3.add(40);
+     l3.add(50);
+     System.out.println(l3);
+     System.out.println(l3.get(3));
+     l3.set(3,70);
+     System.out.println(l3);
+     System.out.println(l3.contains(70));
+     System.out.println(l3.indexOf(30));
      }
 }
