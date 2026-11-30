@@ -28,5 +28,18 @@ public class ArarrayList {
      System.out.println(l3);
      System.out.println(l3.contains(70));
      System.out.println(l3.indexOf(30));
+     System.out.println("the first eloement of l3 is "+ l3.getFirst());
+     System.out.println("the first eloement of l3 is "+ l3.getLast());
+     Stack <Integer> st = new Stack<>();
+     st.push(30);
+     st.push(40);
+     st.push(50);
+     st.push(60);
+    System.out.println(st);
+    st.pop();
+    System.out.println(st);
+    System.out.println(st.peek());
+    
+
      }
 }
