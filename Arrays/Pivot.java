@@ -24,10 +24,9 @@ public class Pivot {
         rightSum[n - 1] = arr[n - 1];
 
         // Calculate suffix sum
-        for (int i = n - 2; i >= 0; i--) {
-            rightSum[i] = rightSum[i + 1] + arr[i];
-        }
-
+       for(int k=n-2;k>=0;k--){
+        rightSum[k] = rightSum[k+1]+arr[k];
+       }
         // Find pivot index
         for (int k = 0; k < n; k++) {
 
