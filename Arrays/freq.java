@@ -11,10 +11,10 @@ public class freq {
         for(int i:freq.keySet()){
             System.out.println(i+" "+ freq.get(i));
         }
-
     }
     public static void main(String[] args) {
         int[] arr = {10,3,2,4,3,5,3,5,4};
         getMode(arr);
     }
 }
+
