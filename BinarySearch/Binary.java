@@ -1,27 +1,27 @@
 package BinarySearch;
 
 public class Binary {
-    static  void binarySearch(int[] arr ,int target){
+    static  int binarySearch(int[] arr ,int target){
     int n = arr.length;
     int start=0;
     int end = n-1;
     while (start<=end) {
         int mid = start +(end-start)/2;
         if (arr[mid]==target) {
-            System.out.println("Target element is present in index "+ mid);
-            break;
+           return mid;
         }
-        if (arr[mid]>target) {
-            end--;
+        else if (arr[mid]>target) {
+            end=mid-1;
         }
-          if (arr[mid]<target) {
-            start++;
+        else {
+            start=mid+1;
         }
     }
+    return -1;
     }
     public static void main(String[] args) {
-        int[] arr = {1,2,3,4,5,6,7,8,9,10};
+        int[] arr = {1,2,3,4,5,7,8,9,10};
         int target = 6;
-         binarySearch(arr, target);
+        System.out.println( binarySearch(arr, target));
     }
 }
