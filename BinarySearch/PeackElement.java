@@ -15,7 +15,7 @@ public class PeackElement {
         e = mid-1;
        }
      }
-     return  arr[s];
+     return  arr[s+1];
     }
     public static void main(String[] args) {
          int[] arr = {1, 3, 7, 5, 2};
