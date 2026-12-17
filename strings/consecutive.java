@@ -26,11 +26,11 @@ public class consecutive {
             }
         }
 
-        return writeIndex-1;
+        return writeIndex - 1;
     }
 
     public static void main(String[] args) {
-char[] chars = {'a','a','a','b','b','c','c','a','c','c','d','a'};
- System.out.println(campress(chars));
+        char[] chars = { 'a', 'a', 'a', 'b', 'b', 'c', 'c', 'a', 'c', 'c', 'd', 'a' };
+        System.out.println(campress(chars));
     }
 }
