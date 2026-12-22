@@ -24,7 +24,6 @@ public class CoinChange2 {
                 mini = Math.min(mini, totalCoins);
             }
         }
-
         return mini;
     }
 
