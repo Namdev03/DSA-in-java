@@ -20,7 +20,6 @@ public class Tringle {
         return list.get(rowindex).get(colindex)
                 + Math.min(down, diagonal);
     }
-
     public static void main(String[] args) {
 
         List<List<Integer>> list = List.of(
