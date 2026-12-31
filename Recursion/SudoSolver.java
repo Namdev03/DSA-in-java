@@ -1,6 +1,19 @@
 package Recursion;
 
-public class SudokuSolver {
+public class SudoSolver {
+
+    static boolean findEmptycel(char[][] board, int[] emptyCell) {
+        for (int i = 0; i < 9; i++) {
+            for (int j = 0; j < 9; j++) {
+                if (board[i][j] == '.') {
+                    emptyCell[0] = i;
+                    emptyCell[1] = j;
+                    return true;
+                }
+            }
+        }  
+        return false;
+    }
 
     static boolean isSafe(char[][] board, int row, int col, char ch) {
 
@@ -32,32 +45,34 @@ public class SudokuSolver {
 
     static boolean solve(char[][] board) {
 
-        for (int row = 0; row < 9; row++) {
-            for (int col = 0; col < 9; col++) {
+        int[] emptyCell = new int[2];
 
-                if (board[row][col] == '.') {
+        // Base case
+        if (!findEmptycel(board, emptyCell)) {
+            return true;
+        }
 
-                    for (char ch = '1'; ch <= '9'; ch++) {
+        int rowIndex = emptyCell[0];
+        int colIndex = emptyCell[1];
 
-                        if (isSafe(board, row, col, ch)) {
+        for (int value = 1; value <= 9; value++) {
 
-                            board[row][col] = ch;
+            char charValue = (char) (value + '0');
 
-                            if (solve(board)) {
-                                return true;
-                            }
+            if (isSafe(board, rowIndex, colIndex, charValue)) {
 
-                            // Backtracking
-                            board[row][col] = '.';
-                        }
-                    }
+                board[rowIndex][colIndex] = charValue;
 
-                    return false;
+                if (solve(board)) {
+                    return true;
                 }
+
+                // Backtracking
+                board[rowIndex][colIndex] = '.';
             }
         }
 
-        return true;
+        return false;
     }
 
     public static void main(String[] args) {
@@ -79,7 +94,7 @@ public class SudokuSolver {
                 System.out.println(row);
             }
         } else {
-            System.out.println("No solution exists");
+            System.out.println("No solution");
         }
     }
 }
