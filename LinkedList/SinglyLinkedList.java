@@ -58,23 +58,70 @@ public class SinglyLinkedList {
     if (position==size+1) {
         insertAtTail(data);
     }
-    Node newNode = new Node(data);
     Node prevNode = head;
 
     // Reach the node just before the required position
     for (int i = 1; i < position - 1; i++) {
         prevNode = prevNode.next;
     }
-
+    Node newNode = new Node(data);
     newNode.next = prevNode.next;
     prevNode.next = newNode;
     size++;
-     
+   }
+   //traversal 
+   public void printList(int data){
+    Node temp = head;
+
+    while (temp!=null) {
+    
+     System.out.println(temp.data);
+     temp =temp.next;
+   }
+   
+   }
+   public int positonOfTarget(int target){
+    Node temp = head;
+    int position = 1;
+    while (temp!=null) {
+        if (temp.data==target) {
+            return position;
+        }
+        else{
+            temp=temp.next;
+            position++;
+        }
+    }
+    return  -1;
+   }
+   //update at position
+   public void updateAtPosition(int positon,int newValue){
+    Node temp = head;
+    if (positon<1||positon>size+1) {
+        System.out.println("invailid Position");
+        return ;
+    }
+      for (int i = 0; i <positon-1; i++) {
+       temp = temp.next;
+      }
+      temp.data = newValue;
+   }
+   public void replaceOldValue(int old,int newData){
+     Node temp = head;
+     while (temp!=null) {
+        if (temp.data==old) {
+            temp.data=newData;
+        }
+        else{
+            temp = temp.next;
+        }
+     }
    }
     public static void main(String[] args) {
 
-        SinglyLinkedList list = new SinglyLinkedList();
+         SinglyLinkedList list = new SinglyLinkedList();
          list.insertData(50);
          list.insertData(100);
+         list.updateAtPosition(100, 0);
     }
 }
